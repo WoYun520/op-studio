@@ -1,0 +1,40 @@
+{
+  "title": "Daylight Studies",
+  "scenes": [
+    {
+      "view": "pavilion", "title": "Daylight\nStudies", "caption": "An optical monograph", "frames": 240,
+      "beats": [{"at": 0, "sound": "paper"}, {"at": 72, "sound": "glass"}],
+      "notes": "请看展馆的线稿。推进一次，透过玻璃观察窗格和百叶的变化。"
+    },
+    {
+      "view": "index", "title": "1.46", "caption": "Light bends at the bevel.", "frames": 180,
+      "transition": "crystal-prism-wipe",
+      "beats": [{"at": 0, "sound": "glass"}, {"at": 90, "sound": "paper"}],
+      "notes": "玻璃的折射率设为 1.46。看数字边缘和基线在倒角下的位移。"
+    },
+    {
+      "view": "louvres", "title": "Light\n& shade", "caption": "One source casts every shadow.", "frames": 210,
+      "transition": "porcelain-louvre",
+      "beats": [{"at": 0, "sound": "paper"}, {"at": 86, "sound": "caliper"}],
+      "notes": "所有瓷片共享左上方的自然天光。留意物体离开台面时逐渐变软的投影。"
+    },
+    {
+      "view": "ruler", "title": "Measure the gap", "caption": "A single mark sets the scale.", "frames": 180,
+      "transition": "aluminum-aperture",
+      "beats": [{"at": 0, "sound": "caliper"}, {"at": 95, "sound": "caliper"}],
+      "notes": "看金属游标落下的位置。红色只用在当前读数上。"
+    },
+    {
+      "view": "type", "title": "Aa", "caption": "The same lens works on type.", "frames": 180,
+      "transition": "monograph-slide",
+      "beats": [{"at": 0, "sound": "paper"}, {"at": 88, "sound": "glass"}],
+      "notes": "现在换成字形来验证玻璃。可移动指针，比较笔画在镜片内外的差别。"
+    },
+    {
+      "view": "close", "title": "Daylight Lab", "caption": "Daylight Studies   /   Colophon", "frames": 210,
+      "transition": "daylight-focus",
+      "beats": [{"at": 0, "sound": "glass"}, {"at": 92, "sound": "overtone"}],
+      "notes": "这一页保留整套材质和日光。按 1 返回开场，重新看线稿如何变成模型。"
+    }
+  ]
+}
