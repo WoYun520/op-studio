@@ -515,6 +515,7 @@ fn structured_arg_allowed(tool: &str, key: &str) -> bool {
             | ("upsert_component", "node_json")
             | ("upsert_screen", "node_json")
             | ("set_themes", "themes")
+            | ("deck_lint", "boardIds")
             | ("read_nodes", "nodeIds")
             | ("export_nodes", "nodeIds")
             | ("get_screenshot", "nodeIds")

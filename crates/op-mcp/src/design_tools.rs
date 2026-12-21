@@ -4,10 +4,13 @@
 use std::collections::BTreeMap;
 use std::sync::LazyLock;
 
+use op_editor_core::EditorState;
 use serde_json::{json, Value};
 
 use crate::{McpTool, ToolErrorCode, ToolOutcome};
 
+mod boards;
+mod deck;
 mod designs;
 #[cfg(test)]
 mod tests;
@@ -19,9 +22,17 @@ enum Kind {
     Search,
     Guide,
     Get,
+    Manifest,
+    Deck,
 }
 
-const ALL: &[Kind] = &[Kind::Search, Kind::Guide, Kind::Get];
+const ALL: &[Kind] = &[
+    Kind::Search,
+    Kind::Guide,
+    Kind::Get,
+    Kind::Manifest,
+    Kind::Deck,
+];
 
 impl Kind {
     fn name(self) -> &'static str {
@@ -29,6 +40,8 @@ impl Kind {
             Self::Search => "search_designs",
             Self::Guide => "design_guide",
             Self::Get => "get_design",
+            Self::Manifest => "export_asset_manifest",
+            Self::Deck => "deck_lint",
         }
     }
 
@@ -50,6 +63,21 @@ impl Kind {
                 "Read a reusable pattern by exact id from search_designs.",
                 json!({"id":text}),
                 &["id"],
+            ),
+            Self::Manifest => (
+                "Read resolved board geometry, text, color tokens and landscape/portrait transforms. Defaults to top-level frames and groups on the active page.",
+                json!({"pageId":text,"nodeId":text}),
+                &[],
+            ),
+            Self::Deck => (
+                "Review visible slide frames and groups in document order. Check geometry, titles, text density, overflow and adjacent layouts. Defaults to all pages.",
+                json!({
+                    "pageId":text,
+                    "boardIds":{"type":"array","minItems":1,"uniqueItems":true,"items":text},
+                    "templateId":{"type":"string","enum":[designs::MONOGRAPH],"description":"Check the board count and dimensions of this complete slide example."},
+                    "strict_daylight":{"type":"boolean","default":true,"description":"Warn on dark backgrounds."}
+                }),
+                &[],
             ),
         };
         let schema = json!({
@@ -97,7 +125,12 @@ pub(crate) fn wire_arg_allowed(tool: &str, key: &str, first: u8) -> bool {
     if !ALL.iter().any(|kind| kind.name() == tool) {
         return true;
     }
-    key != "filePath" && first == b'"'
+    match (tool, key) {
+        (_, "filePath") => false,
+        ("deck_lint", "boardIds") => first == b'[',
+        ("deck_lint", "strict_daylight") => matches!(first, b't' | b'f'),
+        _ => first == b'"',
+    }
 }
 
 impl DesignTool {
@@ -117,7 +150,8 @@ impl DesignTool {
         }
         for (key, value) in args {
             let field = self.properties.get(key).ok_or("Unknown argument")?;
-            if value.trim().is_empty() || value.chars().count() > 180 {
+            if field["type"] == "string" && (value.trim().is_empty() || value.chars().count() > 180)
+            {
                 return Err(format!("Expected 1 to 180 characters for {key}"));
             }
             if let Some(choices) = field["enum"].as_array() {
@@ -129,23 +163,40 @@ impl DesignTool {
         Ok(())
     }
 
-    fn execute(&self, args: &Args) -> Result<Value, String> {
-        self.validate(args)?;
-        match self.kind {
-            Kind::Search => Ok(designs::search(args)),
-            Kind::Guide => Ok(designs::guide(&args["category"])),
-            Kind::Get => designs::get(&args["id"]),
-        }
+    /// Only board tools snapshot document state. Every handler can produce
+    /// JSON or a validation error, never an editor command.
+    pub fn snapshot(&'static self, state: &EditorState) -> impl McpTool {
+        let read: Reader = match self.kind {
+            Kind::Search => Box::new(|args| Ok(designs::search(args))),
+            Kind::Guide => Box::new(|args| Ok(designs::guide(&args["category"]))),
+            Kind::Get => Box::new(|args| designs::get(&args["id"])),
+            Kind::Manifest => {
+                let state = state.clone();
+                Box::new(move |args| boards::manifest(&state, args))
+            }
+            Kind::Deck => {
+                let state = state.clone();
+                Box::new(move |args| deck::lint(&state, args))
+            }
+        };
+        Snapshot { tool: self, read }
     }
 }
 
-impl McpTool for &DesignTool {
+type Reader = Box<dyn Fn(&Args) -> Result<Value, String> + Send + Sync>;
+
+struct Snapshot {
+    tool: &'static DesignTool,
+    read: Reader,
+}
+
+impl McpTool for Snapshot {
     fn name(&self) -> &str {
-        DesignTool::name(self)
+        self.tool.name()
     }
 
     fn call(&self, args: &Args) -> ToolOutcome {
-        match self.execute(args) {
+        match self.tool.validate(args).and_then(|()| (self.read)(args)) {
             Ok(value) => ToolOutcome::OkJson(value.to_string()),
             Err(message) => ToolOutcome::Err(ToolErrorCode::InvalidArgument, message),
         }
