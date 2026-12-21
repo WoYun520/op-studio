@@ -1,0 +1,56 @@
+{
+  "paris-haze": {
+    "author": "Brodie",
+    "url": "https://www.shopify.com/stock-photos/photos/paris-haze",
+    "download": "https://burst.shopifycdn.com/photos/paris-haze.jpg?exif=0&iptc=0",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/creative-commons",
+    "sha256": "99f0022d66f0bebdb5e0741fe927dcc2ed336394cc0bd600cdd7baf6b223af96",
+    "size": [
+      5184,
+      3456
+    ],
+    "embeddedSha256": "8b53745cb205a6e2f81708b2d015b4e5c55be2a79c3c6f1b7596d35c6772f348",
+    "embeddedSize": [
+      1983,
+      793
+    ],
+    "master": "01-x-article-cover-5x2"
+  },
+  "eifel-tower-paris": {
+    "author": "Brodie",
+    "url": "https://www.shopify.com/stock-photos/photos/eifel-tower-paris",
+    "download": "https://burst.shopifycdn.com/photos/eifel-tower-paris.jpg?exif=0&iptc=0",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/creative-commons",
+    "sha256": "50e0ac647d05c81df96f9d24c0c0d237a183b1defe3606178385a8f1f7dc11cc",
+    "size": [
+      3456,
+      5184
+    ],
+    "embeddedSha256": "ded5cfdf6cc7040548f4ca0c2404eefa710cc2d3f0876d6157dbddfd2f15f996",
+    "embeddedSize": [
+      770,
+      1522
+    ],
+    "master": "01-x-article-cover-5x2"
+  },
+  "hand-holds-camera-lense": {
+    "author": "Jonas Svidras",
+    "url": "https://www.shopify.com/stock-photos/photos/hand-holds-camera-lense",
+    "download": "https://burst.shopifycdn.com/photos/hand-holds-camera-lense.jpg?exif=0&iptc=0",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/creative-commons",
+    "sha256": "60c5590b9d5d881276413cbc630bf9797be38bc460d9e823fed39224be866caf",
+    "size": [
+      5120,
+      3413
+    ],
+    "embeddedSha256": "b6ad13d3d6fc5e2224c7380013f97691c6dff115c020ae6d504a7773e9e067bc",
+    "embeddedSize": [
+      1440,
+      1278
+    ],
+    "master": "04-x-comparison-4x3"
+  }
+}

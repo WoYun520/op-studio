@@ -1,0 +1,13 @@
+{
+  "id": "06-client-brand-spec-sheet",
+  "headline": "品牌识别",
+  "wordmark": "FOLD",
+  "name": "折叠空间",
+  "colors": [
+    ["墨黑", "#141413"],
+    ["陶土珊瑚", "#D87A61"],
+    ["米宣白", "#F8F7F4"]
+  ],
+  "evidence": "example",
+  "disclosure": "示例品牌"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "01-x-article-cover-5x2",
+    "name": "城市留白 / X 长文景深封面",
+    "canvas": "x-cover-5x2",
+    "size": [1983, 793],
+    "styleWorld": "cinematic-architecture",
+    "layout": "巴黎全景、单行巨字、Vision 透明铁塔。露出字的主要笔画。",
+    "tags": ["5:2", "X", "长文", "建筑摄影", "景深压字", "Vision"]
+  },
+  {
+    "id": "02-wechat-banner-235x1",
+    "name": "一张封面，两种裁法 / 公众号头条",
+    "canvas": "wechat-banner-235x1",
+    "size": [1800, 766],
+    "styleWorld": "swiss-optical",
+    "layout": "克莱因蓝几何对开。双行黑蓝标题与比例放入中心 766 像素方形。",
+    "tags": ["2.35:1", "1:1", "瑞士", "微信", "转发缩略图"]
+  },
+  {
+    "id": "03-xhs-infographic-3x4",
+    "name": "第几杯开始赚钱 / 小红书咖啡账",
+    "canvas": "card-3x4",
+    "size": [1200, 1600],
+    "styleWorld": "coffee-unit-matrix",
+    "layout": "一杯一格，逐杯标出房租水电、人工和折旧。用蓝色区分盈利的第一杯和其后九杯，列明利润假设。",
+    "tags": ["3:4", "知识卡", "咖啡", "盈亏平衡点", "商业图解"]
+  },
+  {
+    "id": "04-x-comparison-4x3",
+    "name": "改一个字 / X 源文件实测对比卡",
+    "canvas": "card-4x3",
+    "size": [1600, 1200],
+    "styleWorld": "quiet-layer-diff",
+    "layout": "左侧展示镜头实拍与独立活字，右侧仅点亮改字图层。回改后逐像素验证原图及框外区域。",
+    "tags": ["4:3", "before after", "PNG", "可编辑", "OpenPencil"]
+  },
+  {
+    "id": "05-client-onepage-proposal",
+    "name": "间序建筑 / 商业空间设计报价单",
+    "canvas": "client-proposal",
+    "size": [1240, 1754],
+    "styleWorld": "gallery-letterhead",
+    "layout": "白纸黑字的建筑事务所信纸。蓝色档案签、三档右对齐含税报价、三栏付款与签署区。",
+    "tags": ["A4", "报价", "PDF", "客户交付", "套餐", "proposal"]
+  },
+  {
+    "id": "06-client-brand-spec-sheet",
+    "name": "折叠空间 FOLD / 品牌识别总表",
+    "canvas": "client-brand",
+    "size": [1920, 1080],
+    "styleWorld": "fold-identity",
+    "layout": "三个横带排出单色折线标志及组合、三色与连续折纹、空间图标和中英文双字重标本。",
+    "tags": ["品牌", "规范", "色板", "字阶", "PDF", "identity"]
+  }
+]

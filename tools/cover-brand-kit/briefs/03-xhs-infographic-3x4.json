@@ -1,0 +1,15 @@
+{
+  "id": "03-xhs-infographic-3x4",
+  "headline": "一天卖到第几杯，才开始赚钱？",
+  "outer_title": "把咖啡店一天的房租、人工和折旧换算成杯数",
+  "price": 28,
+  "variable": 10,
+  "fixed": 900,
+  "expenses": [
+    ["房租水电", 324],
+    ["咖啡师人工", 270],
+    ["设备折旧与杂费", 306]
+  ],
+  "evidence": "example",
+  "disclosure": "示例测算，未计税费与平台抽成"
+}
