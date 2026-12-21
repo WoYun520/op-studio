@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ pitch }}">
+  <meta name="theme-color" content="#f9f9f6">
+  <link rel="icon" href="assets/{{ mark }}">
+  <link rel="preload" as="font" href="assets/DMSans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/JetBrainsMono.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/{{ workflows[0].image }}">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/studio.js" defer></script>
+</head>
+<body id="top">
+  {% macro action(label,classes="",plan=1) -%}
+  <button type="button" data-request="{{ plan }}" class="action {{ classes }}">{{ label }}<span aria-hidden="true">↗</span></button>
+  {%- endmacro %}
+  <header class="wrap mast">
+    <a class="brand" href="#top"><img src="assets/{{ mark }}" width="48" height="48" alt="">{{ brand }} <span>{{ edition }}</span></a>
+    <nav aria-label="{{ ui.main }}"><a href="#product">{{ ui.product }}</a><a href="#compare">{{ ui.compare }}</a><a href="#pricing">{{ ui.pricing }}</a><a href="#faq">{{ ui.faq }}</a></nav>
+    {{ action(access,"small") }}
+  </header>
+  <main>
+    <section class="hero wrap" id="product">
+      <div class="intro">
+        <h1>{{ heading[0] }}<br>{{ heading[1] }}</h1>
+        <p id="pitch">{{ pitch }}</p>
+        <div class="actions">{{ action(cta,"prime") }}<a href="#compare">{{ ui.seeEdit }} <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="bench" role="group" aria-label="{{ ui.workbench }}">
+        <div class="switches" role="group" aria-label="{{ ui.workflow }}">
+          {% for item in workflows %}
+          <button type="button" data-mode aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="capture-{{ loop.index }}">
+            <span class="num">0{{ loop.index }}</span>{{ item.label }}<span class="format">{{ item.format }}</span>
+          </button>
+          {% endfor %}
+        </div>
+        <div class="screens" aria-live="polite">
+          {% for item in workflows %}
+          {% set x,y,w,h=item.selection %}
+          <figure id="capture-{{ loop.index }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
+            <div class="art">
+              <img src="assets/{{ item.image }}" width="1920" height="1080" alt="{{ item.alt }}" fetchpriority="{{ 'high' if loop.first else 'low' }}">
+              <div class="selection" aria-hidden="true" style="--x:{{x}}%;--y:{{y}}%;--w:{{w}}%;--h:{{h}}%"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <figcaption>
+              <div><strong>{{ item.file }}</strong><span>{{ item.detail }}</span></div>
+              <div class="measure">{{ item.metric }}</div>
+              <div class="inspect"><strong>{{ item.focus }}</strong><span>{{ item.spec }}</span></div>
+            </figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    <section id="compare">
+      <div class="wrap proof">
+        <div class="explain">
+          <h2>{{ compare.heading[0] }}<br>{{ compare.heading[1] }}</h2>
+          <p>{{ compare.intro }}</p>
+          <div class="toggle" role="group" aria-label="{{ ui.output }}">
+            {% for v in compare.variants %}
+            <button data-output aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="output-{{ loop.index }}">{{ v.label }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="exhibit" aria-live="polite">
+          {% for v in compare.variants %}
+          <figure id="output-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>
+            <div class="sample"><img src="assets/{{ v.image }}" alt="{{ v.alt }}" width="{{ size[0] }}" height="{{ size[1] }}" loading="lazy"></div>
+            <figcaption>
+              <div><strong>{{ v.state }}</strong><span>{{ v.caption }}</span></div>
+              <a href="assets/{{ v.file }}" download>{{ v.link }} <span aria-hidden="true">↓</span></a>
+            </figcaption>
+          </figure>
+          {% endfor %}
+          <small>{{ compare.note }}</small>
+        </div>
+      </div>
+    </section>
+    <section id="pricing" class="wrap" data-discount="{{ pricing.discount }}" data-annual="{{ ui.annualRate }}" data-monthly="{{ ui.perMonth }}" data-currency="{{ ui.currency }}">
+      <div class="prices-head">
+        <h2>{{ pricing.heading }}</h2>
+        <div class="toggle" role="group" aria-label="{{ ui.billing }}">
+          <button data-cycle="month" aria-pressed="true">{{ ui.month }}</button>
+          <button data-cycle="year" aria-pressed="false">{{ ui.year }} <span>{{ ui.save }} {{ pricing.discount }}%</span></button>
+        </div>
+      </div>
+      <p>{{ pricing.note }}</p>
+      <div class="ledger" aria-live="polite">
+        <div class="columns" aria-hidden="true">
+          <span>{{ ui.plan }}</span><span>{{ ui.unit }}</span>
+          {% for feature in pricing.features %}<span>{{ feature }}</span>{% endfor %}
+        </div>
+        {% for plan in pricing.plans %}
+        <article>
+          <h3>{{ plan.name }}</h3>
+          <div class="price">
+            {% if plan.monthly %}
+            <strong data-price="{{ plan.monthly }}">{{ ui.currency }}{{ plan.monthly }}</strong><span>{{ ui.perMonth }}</span>
+            {% else %}
+            <strong>{{ ui.custom }}</strong><span>{{ ui.customHint }}</span>
+            {% endif %}
+          </div>
+          {% for feature in plan.features %}
+          <p><span>{{ pricing.features[loop.index0] }}</span>{{ feature }}</p>
+          {% endfor %}
+          {{ action(ui.contact if not plan.monthly else ui.request,"row",loop.index0) }}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section id="faq" class="wrap">
+      <h2>{{ ui.questions }}</h2>
+      <div>
+        {% for question,answer in questions %}
+        <details name="questions">
+          <summary>{{ question }}<span aria-hidden="true"></span></summary>
+          <p>{{ answer }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap">
+        <h2>{{ close[0] }}<br>{{ close[1] }}</h2>
+        {{ action(cta,"light") }}
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>{{ brand }} {{ edition }}</strong><a href="#pricing">{{ ui.pricing }}</a><a href="#top">{{ ui.back }} <span aria-hidden="true">↑</span></a></div></footer>
+  <dialog aria-labelledby="request-title">
+    <div class="drawer">
+      <div class="drawer-top"><strong>{{ brand }} {{ edition }}</strong><button type="button" id="dismiss" aria-label="{{ ui.dismiss }}">×</button></div>
+      <h2 id="request-title">{{ dialog }}</h2>
+      <form novalidate data-email-error="{{ ui.invalidEmail }}" data-org-error="{{ ui.invalidOrg }}" data-year="{{ ui.year }}" data-month="{{ ui.month }}" data-inbox="{{ inbox or '' }}">
+        <label for="email">{{ ui.email }}</label>
+        <input id="email" name="email" type="email" required autocomplete="email" maxlength="150" aria-describedby="issue">
+        <label for="org">{{ ui.org }}</label>
+        <input id="org" name="org" required maxlength="80" autocomplete="organization" aria-describedby="issue">
+        <label for="plan">{{ ui.plan }}</label>
+        <select name="plan" id="plan">
+          {% for p in pricing.plans %}<option>{{ p.name }}</option>{% endfor %}
+        </select>
+        <p id="issue" role="alert"></p>
+        <button type="submit" class="action">{{ ui.prepare }} <span aria-hidden="true">→</span></button>
+        <p class="privacy">{{ ui.privacy }}</p>
+      </form>
+      <div id="ready" hidden role="status" tabindex="-1">
+        <h3>{{ ui.ready }}</h3>
+        <p>{{ ui.unsent }} {{ ui.emailHint if inbox else ui.localHint }}</p>
+        <a class="action" id="save" download="{{ ui.draftFile }}">{{ ui.download }} <span aria-hidden="true">↓</span></a>
+        {% if inbox %}<a id="send">{{ ui.send }}</a>{% endif %}
+        <button type="button" id="edit">{{ ui.edit }}</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

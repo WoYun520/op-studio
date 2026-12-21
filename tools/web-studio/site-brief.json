@@ -1,0 +1,85 @@
+{
+  "template": "saas-flagship-launch",
+  "slug": "paper-study",
+  "artwork": "generated",
+  "brand": "Paper Study",
+  "edition": "Demo",
+  "mark": "petals.svg",
+  "title": "Paper Study · Sample design handoff",
+  "heading": ["Change", "one layer."],
+  "pitch": "Try a sample handoff. Compare two prints, then download the editable artwork and change the sun yourself.",
+  "cta": "Try a request",
+  "access": "Try the form",
+  "close": ["Bring a print", "to the table."],
+  "dialog": "Draft a sample request",
+  "inbox": null,
+  "ui": {
+    "main": "Main", "product": "Artwork", "compare": "Compare", "pricing": "Pricing", "faq": "FAQ",
+    "seeEdit": "See the edit", "workbench": "Artwork previews", "workflow": "Study",
+    "output": "Output type", "billing": "Billing frequency", "month": "Monthly", "year": "Annual",
+    "save": "Save", "plan": "Plan", "unit": "Per editor", "perMonth": "per month",
+    "annualRate": "/ mo · {total} yearly", "currency": "$", "custom": "Custom", "customHint": "By request",
+    "contact": "Ask for terms", "request": "Try a request", "questions": "Questions",
+    "back": "Back to top", "dismiss": "Close", "email": "Work email", "org": "Company or studio",
+    "invalidEmail": "Enter a valid work email.", "invalidOrg": "Enter your company or studio.",
+    "prepare": "Prepare draft", "privacy": "Use sample details. This form creates a draft on this device.",
+    "ready": "Draft ready", "unsent": "Nothing has been sent.", "emailHint": "Open your email app to send the draft.",
+    "localHint": "Download a copy for your records.", "download": "Save draft", "send": "Open email app", "edit": "Edit details",
+    "draftFile": "sample-request.txt"
+  },
+  "workflows": [
+    {
+      "label": "Folds", "format": "SVG", "file": "folds.svg", "detail": "82 paper folds",
+      "metric": "1920 × 1080", "focus": "Sun", "spec": "592 px diameter",
+      "image": "folds.svg", "selection": [50.21, 9.63, 30.83, 54.81],
+      "alt": "A ribbon of blue paper folds crosses a vermilion sun."
+    },
+    {
+      "label": "Orbit", "format": "SVG", "file": "orbit.svg", "detail": "102 ellipses",
+      "metric": "1920 × 1080", "focus": "Core", "spec": "288 px diameter",
+      "image": "orbit.svg", "selection": [42.5, 36.67, 15, 26.66],
+      "alt": "Fine elliptical orbits frame an orange disc on dark blue."
+    },
+    {
+      "label": "Fans", "format": "SVG", "file": "fans.svg", "detail": "Three fans",
+      "metric": "1920 × 1080", "focus": "Front fan", "spec": "640 px span",
+      "image": "fans.svg", "selection": [34.64, 12.04, 33.33, 59.26],
+      "alt": "Three overlapping radial fans spread across a blue sky."
+    }
+  ],
+  "compare": {
+    "heading": ["One sun.", "Two inks."],
+    "intro": "Switch the sun from blue to orange. The coast, sea and reflections keep their position. Open the source and pick your own color.",
+    "note": "Both examples use a 1440 × 900 canvas.",
+    "variants": [
+      {
+        "label": "Blue", "state": "One image", "caption": "Original palette", "image": "coast-blue.svg",
+        "file": "coast-blue.svg", "link": "Save SVG", "alt": "Blue sun above a stepped coastal cliff."
+      },
+      {
+        "label": "Orange", "state": "Editable layers", "caption": "Sun fill changed", "image": "coast-red.svg",
+        "file": "coast.op", "link": "Save .op", "alt": "The same coast with the sun layer changed to orange."
+      }
+    ]
+  },
+  "pricing": {
+    "heading": "Sample plans",
+    "note": "Fictional USD prices for a billing demo. No offer, payment or subscription.",
+    "discount": 20,
+    "features": ["Editors", "Projects", "Reviewers"],
+    "plans": [
+      {"name": "Desk", "monthly": 10, "features": ["One", "Three", "Two"]},
+      {"name": "Team", "monthly": 18, "features": ["Up to ten", "Twenty", "Ten"]},
+      {"name": "Workshop", "monthly": null, "features": ["By request", "By request", "By request"]}
+    ]
+  },
+  "questions": [
+    ["What can I edit?", "Open the .op file in OP Studio, select the Sun ellipse and change its fill. The sea and cliff are separate layers."],
+    ["How does annual billing work here?", "Switch to annual to see the discounted monthly equivalent and the full annual total. All figures are examples."],
+    ["Does this form send a request?", "The demo saves a local text file. It has no inbox or booking service and creates no account."]
+  ],
+  "sources": [
+    "The geometric seal, three print studies, two coastal views and editable coastal source are original code-generated examples. The shapes are constructed locally by artwork.py.",
+    "All product names, plans, pricing and terms here are illustrative. This demo collects no payment."
+  ]
+}
