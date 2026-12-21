@@ -427,6 +427,9 @@ fn parse_flat_object_body(body: &str, tool: &str) -> Option<BTreeMap<String, Str
         if i >= bytes.len() {
             return None;
         }
+        if !crate::design_tools::wire_arg_allowed(tool, &key, bytes[i]) {
+            return None;
+        }
         // Parse value.
         match bytes[i] {
             b'"' => {
