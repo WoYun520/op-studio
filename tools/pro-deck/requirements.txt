@@ -1,0 +1,6 @@
+python-pptx==1.0.2
+XlsxWriter>=3.2,<4
+Pillow>=10,<13
+lxml>=5,<7
+jsonschema>=4.21,<5
+pypdfium2>=5.15,<6

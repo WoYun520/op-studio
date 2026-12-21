@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenPencil Pro Deck",
+  "type": "object",
+  "properties": {
+    "name": {"$ref": "#/$defs/text"},
+    "organization": {"$ref": "#/$defs/text"},
+    "asOf": {"type": "string", "format": "date"},
+    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/source"}},
+    "photos": {"type": "object", "additionalProperties": {"$ref": "#/$defs/photo"}},
+    "slides": {"type": "array", "items": {"$ref": "#/$defs/slide"}, "minItems": 1, "maxItems": 100}
+  },
+  "required": ["name", "organization", "asOf", "sources", "photos", "slides"],
+  "additionalProperties": false,
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "date": {"type": "string", "format": "date"},
+        "url": {"$ref": "#/$defs/text"},
+        "detail": {"$ref": "#/$defs/text"}
+      },
+      "required": ["name", "date", "url", "detail"],
+      "additionalProperties": false
+    },
+    "photo": {
+      "type": "object",
+      "properties": {
+        "subject": {"$ref": "#/$defs/text"},
+        "motif": {"enum": ["ribbon", "orbit", "fold"]}
+      },
+      "required": ["subject", "motif"],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "label": {"$ref": "#/$defs/text"},
+        "value": {"$ref": "#/$defs/text"},
+        "delta": {"$ref": "#/$defs/text"},
+        "unit": {"type": "string"}
+      },
+      "required": ["label", "value", "delta", "unit"],
+      "additionalProperties": false
+    },
+    "pair": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 2, "maxItems": 2},
+    "triple": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 3, "maxItems": 3},
+    "series": {
+      "type": "object",
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "values": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 8}
+      },
+      "required": ["name", "values"],
+      "additionalProperties": false
+    },
+    "chart": {
+      "type": "object",
+      "properties": {
+        "kind": {"enum": ["bar", "column", "line"]},
+        "label": {"$ref": "#/$defs/text"},
+        "ref": {"$ref": "#/$defs/text"},
+        "categories": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 2, "maxItems": 8},
+        "format": {"enum": ["0", "0.0", "0.00", "0.0%", "0%"]},
+        "series": {"type": "array", "items": {"$ref": "#/$defs/series"}, "minItems": 1, "maxItems": 3},
+        "normalize": {"type": "boolean"}
+      },
+      "required": ["kind", "label", "ref", "categories", "format", "series"],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 6},
+          "minItems": 3,
+          "maxItems": 11
+        },
+        "widths": {
+          "type": "array",
+          "items": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+          "minItems": 2,
+          "maxItems": 6
+        },
+        "totals": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "focus": {"type": "integer", "minimum": 0, "maximum": 5}
+      },
+      "required": ["rows", "widths"],
+      "additionalProperties": false
+    },
+    "phase": {
+      "type": "object",
+      "properties": {
+        "label": {"$ref": "#/$defs/text"},
+        "work": {"$ref": "#/$defs/text"},
+        "deliver": {"$ref": "#/$defs/text"},
+        "start": {"type": "integer", "minimum": 1, "maximum": 4},
+        "end": {"type": "integer", "minimum": 1, "maximum": 4}
+      },
+      "required": ["label", "work", "deliver", "start", "end"],
+      "additionalProperties": false
+    },
+    "slide": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "enum": [
+            "cover-editorial",
+            "exec-summary-kpi",
+            "chart-insight",
+            "dual-chart-compare",
+            "competitor-matrix",
+            "architecture-flow",
+            "case-study-photo",
+            "two-col-playbook",
+            "financial-table",
+            "step-framework",
+            "roadmap-timeline",
+            "closing-cta"
+          ]
+        },
+        "stage": {
+          "type": "object",
+          "properties": {
+            "margin": {"type": "number", "minimum": 34, "maximum": 48},
+            "split": {"type": "number", "minimum": 300, "maximum": 660},
+            "focalX": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "additionalProperties": false
+        },
+        "section": {"$ref": "#/$defs/text"},
+        "title": {"$ref": "#/$defs/text"},
+        "refs": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 0, "maxItems": 2, "uniqueItems": true},
+        "photo": {"$ref": "#/$defs/text"},
+        "basis": {"$ref": "#/$defs/text"},
+        "notes": {"$ref": "#/$defs/text"},
+        "content": {"type": "object"}
+      },
+      "required": ["layout", "section", "title", "refs", "notes", "content"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"layout": {"const": "cover-editorial"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/cover-editorial"}}, "required": ["photo"]}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "exec-summary-kpi"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/exec-summary-kpi"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "chart-insight"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/chart-insight"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "dual-chart-compare"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/dual-chart-compare"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "competitor-matrix"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/competitor-matrix"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "architecture-flow"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/architecture-flow"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "case-study-photo"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/case-study-photo"}}, "required": ["photo"]}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "two-col-playbook"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/two-col-playbook"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "financial-table"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/financial-table"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "step-framework"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/step-framework"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "roadmap-timeline"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/roadmap-timeline"}, "photo": false}}
+        },
+        {
+          "if": {"properties": {"layout": {"const": "closing-cta"}}},
+          "then": {"properties": {"content": {"$ref": "#/$defs/closing-cta"}}, "required": ["photo"]}
+        }
+      ]
+    },
+    "cover-editorial": {
+      "title": "编辑式封面",
+      "type": "object",
+      "properties": {"subtitle": {"$ref": "#/$defs/text"}, "stamp": {"$ref": "#/$defs/text"}},
+      "required": ["subtitle", "stamp"],
+      "additionalProperties": false
+    },
+    "exec-summary-kpi": {
+      "title": "高管摘要与关键指标",
+      "type": "object",
+      "properties": {
+        "period": {"$ref": "#/$defs/text"},
+        "thesis": {"$ref": "#/$defs/text"},
+        "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}, "minItems": 3, "maxItems": 4}
+      },
+      "required": ["period", "thesis", "metrics"],
+      "additionalProperties": false
+    },
+    "chart-insight": {
+      "title": "季度走势与三条洞察",
+      "type": "object",
+      "properties": {
+        "chart": {"$ref": "#/$defs/chart"},
+        "points": {"type": "array", "items": {"$ref": "#/$defs/pair"}, "minItems": 3, "maxItems": 3}
+      },
+      "required": ["chart", "points"],
+      "additionalProperties": false
+    },
+    "dual-chart-compare": {
+      "title": "双图对照",
+      "type": "object",
+      "properties": {
+        "countertitle": {"$ref": "#/$defs/text"},
+        "charts": {"type": "array", "items": {"$ref": "#/$defs/chart"}, "minItems": 2, "maxItems": 2},
+        "insight": {"$ref": "#/$defs/text"}
+      },
+      "required": ["charts", "insight"],
+      "additionalProperties": false
+    },
+    "competitor-matrix": {
+      "title": "竞品比较矩阵",
+      "type": "object",
+      "properties": {"caption": {"$ref": "#/$defs/text"}, "table": {"$ref": "#/$defs/table"}, "detail": {"$ref": "#/$defs/text"}},
+      "required": ["caption", "table", "detail"],
+      "additionalProperties": false
+    },
+    "architecture-flow": {
+      "title": "双路径业务架构",
+      "type": "object",
+      "properties": {
+        "columns": {"$ref": "#/$defs/triple"},
+        "lanes": {"type": "array", "items": {"$ref": "#/$defs/triple"}, "minItems": 2, "maxItems": 2},
+        "tasks": {"type": "array", "items": {"$ref": "#/$defs/triple"}, "minItems": 2, "maxItems": 2},
+        "policy": {"$ref": "#/$defs/text"},
+        "guard": {"$ref": "#/$defs/text"},
+        "target": {"$ref": "#/$defs/text"},
+        "measure": {"$ref": "#/$defs/text"}
+      },
+      "required": ["columns", "lanes", "tasks", "policy", "guard", "target", "measure"],
+      "additionalProperties": false
+    },
+    "case-study-photo": {
+      "title": "案例实证",
+      "type": "object",
+      "properties": {
+        "value": {"$ref": "#/$defs/text"},
+        "metric": {"$ref": "#/$defs/text"},
+        "limit": {"$ref": "#/$defs/text"},
+        "points": {"type": "array", "items": {"$ref": "#/$defs/pair"}, "minItems": 3, "maxItems": 3}
+      },
+      "required": ["value", "metric", "limit", "points"],
+      "additionalProperties": false
+    },
+    "two-col-playbook": {
+      "title": "双栏实施方案",
+      "type": "object",
+      "properties": {
+        "headings": {"$ref": "#/$defs/pair"},
+        "rows": {"type": "array", "items": {"$ref": "#/$defs/triple"}, "minItems": 3, "maxItems": 3},
+        "check": {"$ref": "#/$defs/text"}
+      },
+      "required": ["headings", "rows", "check"],
+      "additionalProperties": false
+    },
+    "financial-table": {
+      "title": "预算与投资回报",
+      "type": "object",
+      "properties": {
+        "table": {"$ref": "#/$defs/table"},
+        "caption": {"$ref": "#/$defs/text"},
+        "metric": {"$ref": "#/$defs/text"},
+        "label": {"$ref": "#/$defs/text"},
+        "scenario": {"$ref": "#/$defs/text"},
+        "downside": {"$ref": "#/$defs/text"},
+        "detail": {"$ref": "#/$defs/text"}
+      },
+      "required": ["table", "caption", "metric", "label", "scenario", "downside", "detail"],
+      "additionalProperties": false
+    },
+    "step-framework": {
+      "title": "实操步骤讲义",
+      "type": "object",
+      "properties": {"steps": {"type": "array", "items": {"$ref": "#/$defs/triple"}, "minItems": 3, "maxItems": 4}},
+      "required": ["steps"],
+      "additionalProperties": false
+    },
+    "roadmap-timeline": {
+      "title": "季度路线图",
+      "type": "object",
+      "properties": {
+        "period": {"$ref": "#/$defs/text"},
+        "milestone": {"$ref": "#/$defs/text"},
+        "gate": {"$ref": "#/$defs/text"},
+        "phases": {"type": "array", "items": {"$ref": "#/$defs/phase"}, "minItems": 4, "maxItems": 4}
+      },
+      "required": ["period", "milestone", "gate", "phases"],
+      "additionalProperties": false
+    },
+    "closing-cta": {
+      "title": "预算与下一步决策",
+      "type": "object",
+      "properties": {
+        "ask": {"$ref": "#/$defs/text"},
+        "unit": {"$ref": "#/$defs/text"},
+        "next": {"$ref": "#/$defs/text"},
+        "options": {"type": "array", "items": {"$ref": "#/$defs/pair"}, "minItems": 2, "maxItems": 2}
+      },
+      "required": ["ask", "unit", "next", "options"],
+      "additionalProperties": false
+    }
+  }
+}
