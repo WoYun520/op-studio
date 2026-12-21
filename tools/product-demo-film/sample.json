@@ -1,0 +1,13 @@
+{
+  "product": "Daypath",
+  "trip": "Harbor walk",
+  "stops": ["Ferry pier", "Print shop", "East market", "Pier gallery"],
+  "scenes": [
+    {"view":"overview", "title":"A day by\nthe water.", "detail":"Sketch a walk along the harbor.", "frames":[300,150]},
+    {"view":"add", "title":"Pick one\nmore stop.", "detail":"Tap the gallery on the map.", "frames":[360,210]},
+    {"view":"order", "title":"Change\nthe order.", "detail":"Drag the gallery above the market.", "frames":[420,240]},
+    {"view":"trace", "title":"Follow\nthe route.", "detail":"Preview the walk, stop by stop.", "frames":[330,180]},
+    {"view":"share", "title":"Send the\nwhole plan.", "detail":"Share one link with your group.", "frames":[330,180]},
+    {"view":"close", "title":"Daypath", "detail":"One walk. Four places.", "frames":[240,120]}
+  ]
+}
