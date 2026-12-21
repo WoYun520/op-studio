@@ -1,0 +1,12 @@
+Craft Flow · MIT
+
+Foreground.swift adapts the original instance-mask extraction.
+The two copyright notices are reproduced verbatim in Foreground.swift
+on lines 4 and 5, for Fini Yang and for the original port author and
+Orca Plugin Port Contributors respectively. Lines 2 through 23 contain
+the entire MIT license, including both notices and the disclaimer.
+Keep the complete block with copies of this implementation.
+
+The Python tools and generated fixture code use the repository MIT license.
+Apple Vision and the Swift toolchain are local platform dependencies.
+No model weights, photographs, fonts or platform binaries are distributed.

@@ -1,0 +1,2 @@
+# Resolve sibling imports consistently when linting this standalone CLI from any directory.
+src = ["."]
